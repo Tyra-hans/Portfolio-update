@@ -1,0 +1,20 @@
+# Tyra Hans, Product Designer
+
+> Tyra Hans is a product designer with 6 years of experience in fintech, B2B SaaS and AI-augmented design. She designs ServCraft's field service web and mobile apps, used by over 5,000 people daily, working from research and design systems to prototypes built with AI. Before ServCraft she designed trade finance products at Credify and fintech products at Onafriq. She is open to remote senior product design roles.
+
+Contact: tyraoyuohans@gmail.com · LinkedIn: https://www.linkedin.com/in/tyra-hans/ · Writing: https://tyrahans.medium.com
+
+## Case studies
+
+- [ServCraft Maps](https://tyra-hans.github.io/Portfolio-update/maps): a technician map for ServCraft's web app that admins can trust when location data has gaps, shipped as a preview in two weeks.
+- [ServCraft mobile app redesign](https://tyra-hans.github.io/Portfolio-update/servcraft-preview): rebuilding the app field teams carry with them, with more work on screen and less work to find it.
+- [ServCraft Customer Zone](https://tyra-hans.github.io/Portfolio-update/customer-zone): turning a disconnected customer portal into a connected experience, prototyped in HTML.
+- [Credify](https://tyra-hans.github.io/Portfolio-update/credify): digitizing trade for Ugandan importers, with shipment tracking, credit access and cross-border payments.
+- [Speedi](https://tyra-hans.github.io/Portfolio-update/speedi): a smart e-bike display built for riders in Kenya, with safety alerts, theft resistance and connectivity.
+
+## More
+
+- [About Tyra](https://tyra-hans.github.io/Portfolio-update/about)
+- [All work](https://tyra-hans.github.io/Portfolio-update/work)
+- [Luxury private flying concept](https://tyra-hans.github.io/Portfolio-update/scroll-video): a scroll-driven motion and storytelling concept.
+- [ServCraft messages update](https://tyra-hans.github.io/Portfolio-update/messages-update-video): a short video on the messaging redesign.

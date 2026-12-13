@@ -341,7 +341,7 @@ a {
 .hero-reel-slide img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); transition: transform 4.5s ease-out; }
 .hero-reel-slide.is-active img { transform: scale(1); }
 .hero-reel-slide.is-credify { background: linear-gradient(180deg, #0a5a9c 0%, #5aa9d8 62%, #cfdde8 100%); }
-.hero-reel-slide.is-credify img { object-fit: contain; object-position: 50% 100%; padding: 3% 27% 0 0; }
+.hero-reel-slide.is-credify img { object-fit: contain; object-position: 50% 100%; padding: 7.5% 0 0; } /* centred; the top padding keeps the outer phone clear of the notch */
 .hero-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 /* cursors, as in a shared design file: they glide between relevant spots and drift slightly at rest */
 .hero-cursor { position: absolute; left: 0; top: 0; opacity: 0; transition: transform 1.1s cubic-bezier(.45, .02, .2, 1), opacity .3s ease; will-change: transform; }

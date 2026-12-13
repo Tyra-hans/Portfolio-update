@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){var c=navigator.connection||{},d=document.documentElement;if(c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')||(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))d.className+=' lite';})();</script>
+    <!-- DRAFT COPY: all text on this page is a first draft for Tyra to rewrite. -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "whnfdpjsli");
+    </script>
+    <script>clarity("set", "page_type", "case_study"); clarity("set", "project", "servcraft_maps");</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRRW9BX0MN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-KRRW9BX0MN');
+        function track(e){if(window.clarity)clarity('event',e);if(window.gtag)gtag('event',e);}
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServCraft Maps - Tyra Hans Product Designer</title>
+    <meta name="description" content="Designing a technician map for ServCraft's web app that admins can trust when the location data has gaps, shipped as a preview in two weeks.">
+    <meta property="og:title" content="ServCraft Maps | Tyra Hans">
+    <meta property="og:description" content="Designing a technician map for ServCraft's web app that admins can trust when the location data has gaps, shipped as a preview in two weeks.">
+    <meta property="og:image" content="https://tyra-hans.github.io/Portfolio-update/assets/maps-mockup-laptop.jpg">
+    <meta property="og:url" content="https://tyra-hans.github.io/Portfolio-update/maps.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="assets/favicon2black.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="vendor/ScrollTrigger.min.js"></script>
+    <style>
+        /* overflow-x: hidden on html/body breaks position: sticky; clip keeps the no-scroll behaviour without that */
+        html, body { overflow-x: clip; }
+
+        .cz {
+            --ink: #0b1f33;
+            --body: #3c4a5a;
+            --muted: #5b6b7c;
+            --line: #e3e9f0;
+            --panel: #f5f8fc;
+            --blue: #003ed0;
+            --radius: 20px;
+            color: var(--body);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .cz h1, .cz h2, .cz h3 { font-family: 'Hanken Grotesk', sans-serif; color: var(--ink); margin: 0; }
+        .cz p { margin: 0; font-size: 17px; line-height: 1.7; }
+        .cz-skip { position: absolute; left: 16px; top: -60px; z-index: 10000; background: #0b1f33; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+        .cz-skip:focus { top: 16px; }
+        .cz-wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+        /* Hero: same pattern as the mobile app case study. The image leads, the title sits on it,
+           then a centred description and a meta strip. */
+        .cz-hero { padding-bottom: 96px; }
+        .cz-breather { margin: 0; width: 100%; aspect-ratio: 16 / 9; max-height: 92vh; overflow: hidden; background: #e9ecef; }
+        .cz-breather img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+        .cz-hero-image { position: relative; margin-bottom: 72px; }
+        .cz-bento { margin-top: 32px; background: #2f6fae; }
+        .cz-bento img { display: block; width: 100%; height: auto; }
+        .cz-hero-caption { position: absolute; inset: 0; display: flex; align-items: flex-end; padding-bottom: 56px; background: linear-gradient(to top, rgba(4, 22, 40, .82) 0%, rgba(4, 22, 40, .45) 32%, rgba(4, 22, 40, 0) 60%); pointer-events: none; }
+        .cz-hero-caption .cz-wrap { width: 100%; }
+        .cz-kicker-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+        .cz-kicker { font-size: 14px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #fff; }
+        .cz-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; border: 1px solid #cdebd6; background: #e8f6ec; color: #0f7a3a; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+        .cz-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #1fa855; box-shadow: 0 0 0 3px rgba(31, 168, 85, .18); }
+        .cz-hero-caption h1 { font-size: 48px; letter-spacing: -2px; line-height: 1.08; color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .25); }
+        .cz-hero-caption h1 span { display: block; }
+        .cz-header { max-width: 700px; margin: 0 auto; text-align: center; }
+        .cz-description { font-size: 18px !important; letter-spacing: -.5px; line-height: 1.5 !important; color: #004172; }
+        .cz-meta-strip { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 24px; max-width: 640px; margin: 32px auto 0; padding: 20px 32px; background: #f4f7fb; border: 1px solid #e0e8f0; border-radius: 16px; }
+        .cz-meta-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .cz-meta-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #5b7186; }
+        .cz-meta-value { font-size: 14px; font-weight: 600; color: #004172; }
+        .cz-meta-divider { width: 1px; height: 32px; background: #d0dce8; flex-shrink: 0; }
+
+        /* Problem, told on navy */
+        /* navy while the request is introduced; when the reader reaches the disputed job cards it warms
+           to amber, and cools again on the way back up (same pattern as the mobile app case study) */
+        .cz-band { --band-bg: #0b2438; --band-head: #fff; --band-body: rgba(255, 255, 255, .82); background: var(--band-bg); padding: 96px 0; transition: background-color 1.1s cubic-bezier(.65, 0, .35, 1); }
+        .cz-band.is-warm { --band-bg: #f5b73c; --band-head: #1f2733; --band-body: rgba(31, 39, 51, .82); }
+        .cz-band h2 { color: var(--band-head); transition: color 1.1s cubic-bezier(.65, 0, .35, 1); }
+        .cz-band p { color: var(--band-body); transition: color 1.1s cubic-bezier(.65, 0, .35, 1); }
+        .cz-quotes img { box-shadow: 0 18px 40px rgba(4, 22, 40, .18); }
+        @media (prefers-reduced-motion: reduce) { .cz-band, .cz-band * { transition: none !important; } }
+        .cz-quotes { display: grid; gap: 16px; max-width: 860px; margin-top: 40px; }
+        .cz-quotes img { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+        .cz-section { padding: 96px 0; scroll-margin-top: 90px; }
+        .cz-section-head { max-width: 680px; }
+        .cz-section-head h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -.8px; margin: 0 0 18px; }
+
+        /* Decisions */
+        .cz-decision { display: grid; gap: 28px; padding: 56px 0; }
+        .cz-decision + .cz-decision { border-top: 1px dashed var(--line); }
+        .cz-decision > div:first-child { max-width: 680px; }
+        .cz-decision h3 { font-size: 28px; line-height: 1.2; letter-spacing: -.4px; margin: 0 0 12px; }
+        .cz-decision p { font-size: 17px; }
+        .cz-step-num { display: block; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+        .cz-section-head p + p { margin-top: 16px; }
+        .cz-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+        .cz-pair figure, .cz-figure { margin: 0; }
+        .cz-pair figcaption, .cz-figure figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+        /* Frames */
+        .cz-browser { border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid rgba(15, 35, 55, .1); box-shadow: 0 24px 60px rgba(16, 24, 40, .12), 0 2px 6px rgba(16, 24, 40, .06); }
+        .cz-browser-bar { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 14px; background: #f3f5f8; border-bottom: 1px solid var(--line); }
+        .cz-dots { display: flex; gap: 6px; }
+        .cz-dots i { width: 10px; height: 10px; border-radius: 50%; background: #d4d9e0; }
+        .cz-url { flex: 1; max-width: 420px; margin: 0 auto; height: 24px; border-radius: 6px; background: #fff; border: 1px solid var(--line); font-size: 12px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+        .cz-browser > img { display: block; width: 100%; height: auto; }
+        .cz-gif { margin: 0; }
+        .cz-demo-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+        .cz-gif-toggle { padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 44px; }
+        .cz-gif-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+        /* Outcomes */
+        .cz-back { display: inline-block; margin: 48px 0 0; color: var(--blue); font-weight: 700; text-decoration: none; }
+        .cz-back:hover { text-decoration: underline; }
+
+        /* Lightbox */
+        .cz-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 14px; }
+        .cz-zoom:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+        .cz-zoom img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid rgba(15, 35, 55, .1); }
+        .cz-viewer { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, .92); display: flex; align-items: center; justify-content: center; padding: 32px; }
+        .cz-viewer img { max-width: 92vw; max-height: 88vh; border-radius: 10px; object-fit: contain; }
+        .cz-viewer-close { position: absolute; top: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+        .cz-viewer-close:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+        @media (max-width: 900px) {
+            .cz-pair { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .cz-wrap { padding: 0 16px; }
+            .cz-hero { padding-bottom: 56px; }
+            .cz-breather.cz-hero-image { margin-bottom: 40px; aspect-ratio: 4 / 5; }
+            .cz-breather img { object-position: var(--focus, 50% 50%); }
+            .cz-hero-caption { padding-bottom: 28px; background: linear-gradient(to top, rgba(4, 22, 40, .88) 0%, rgba(4, 22, 40, .5) 30%, rgba(4, 22, 40, 0) 55%); }
+            .cz-hero-caption h1 { font-size: 32px; letter-spacing: -1.4px; }
+            .cz-meta-strip { gap: 16px; padding: 16px 20px; }
+            .cz-meta-divider { display: none; }
+            .cz-breather { aspect-ratio: 4 / 3; }
+            .cz-band, .cz-section { padding: 64px 0; }
+            .cz-decision { padding: 40px 0; }
+            .cz p { font-size: 16px; }
+        }
+    </style>
+    <link rel="canonical" href="https://tyra-hans.github.io/Portfolio-update/maps">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ServCraft Maps",
+  "description": "Designing a technician map for ServCraft's web app that admins can trust when the location data has gaps, shipped as a preview in two weeks.",
+  "url": "https://tyra-hans.github.io/Portfolio-update/maps",
+  "author": {
+    "@type": "Person",
+    "@id": "https://tyra-hans.github.io/Portfolio-update/#tyra",
+    "name": "Tyra Hans",
+    "url": "https://tyra-hans.github.io/Portfolio-update/"
+  },
+  "isPartOf": {
+    "@id": "https://tyra-hans.github.io/Portfolio-update/#site"
+  },
+  "image": "https://tyra-hans.github.io/Portfolio-update/assets/maps-mockup-laptop.jpg"
+}
+    </script>
+</head>
+<body>
+    <a class="cz-skip" href="#main">Skip to content</a>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html"><img src="assets/favicon2black.webp" alt="Tyra Hans, home" class="logo" decoding="async" width="385" height="356"></a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+                    <span></span><span></span><span></span>
+                </button>
+                <nav class="nav" id="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="work.html" class="nav-link">Work</a>
+                    <a href="assets/Tyra Resume 2026.pdf" target="_blank" class="nav-link nav-link-button" onclick="track('resume_download')">See my resume</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="cz">
+
+        <!-- ── Hero ── -->
+        <section class="cz-hero">
+            <div class="cz-breather cz-hero-image" style="--focus: 50% 40%">
+                <picture style="display:contents"><source type="image/webp" sizes="100vw" srcset="assets/maps-mockup-laptop-1280.webp 1280w, assets/maps-mockup-laptop-1920.webp 1920w"><img src="assets/maps-mockup-laptop.jpg" alt="ServCraft Maps open on a laptop on a wooden desk: the employee list with 'Last seen' times beside a map of technicians' pins" width="2560" height="1440" fetchpriority="high" decoding="async"></picture>
+                <div class="cz-hero-caption">
+                    <div class="cz-wrap">
+                        <div class="cz-kicker-row">
+                            <span class="cz-kicker">ServCraft · Maps</span>
+                            <span class="cz-badge"><span class="cz-badge-dot"></span>Live as a preview</span>
+                        </div>
+                        <h1><span>See where the team was.</span> <span>Trust what the map says.</span></h1>
+                    </div>
+                </div>
+            </div>
+            <div class="cz-wrap">
+                <div class="cz-header">
+                    <p class="cz-description">ServCraft's most-voted request was a map of where technicians are. Phones only report a location while someone uses the app, so I designed a map for the web app that shows what each phone reported and says plainly where the data runs out.</p>
+                </div>
+                <div class="cz-meta-strip">
+                    <div class="cz-meta-item"><span class="cz-meta-label">My role</span><span class="cz-meta-value">Product designer</span></div>
+                    <div class="cz-meta-divider"></div>
+                    <div class="cz-meta-item"><span class="cz-meta-label">Platform</span><span class="cz-meta-value">Web app</span></div>
+                    <div class="cz-meta-divider"></div>
+                    <div class="cz-meta-item"><span class="cz-meta-label">Timeline</span><span class="cz-meta-value">2 weeks</span></div>
+                    <div class="cz-meta-divider"></div>
+                    <div class="cz-meta-item"><span class="cz-meta-label">Status</span><span class="cz-meta-value">Live as a preview</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Problem ── -->
+        <div class="cz-band" id="problem">
+            <div class="cz-wrap">
+                <div class="cz-section-head">
+                    <h2>Admins needed to show where their technicians had been</h2>
+                    <p>Admins wanted to see where their technicians are, mostly to answer a customer on the phone: "Your technician never came this morning."</p>
+                </div>
+                <div class="cz-quotes">
+                    <img src="assets/maps-request-00-original-request.webp" alt="The original request, 'Map view of technicians', with 61 votes and 23 comments: 'I want to see the last live location of my technicians so that I know where they are. This helps me assign urgent jobs based on location.' Marked Completed on 26 Nov 2026." width="1408" height="575" loading="lazy" decoding="async">
+                    <img src="assets/maps-request-04-disputed-job-cards.webp" alt="A comment from April 2026: 'Yes, this is crucial when job cards are disputed with clients.'" width="1400" height="291" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </div>
+
+        <div class="cz-wrap">
+            <!-- ── Decisions ── -->
+            <section class="cz-section" id="decisions">
+                <div class="cz-section-head">
+                    <h2>The design decisions</h2>
+                </div>
+
+                <div class="cz-decision">
+                    <div>
+                        <span class="cz-step-num">01</span>
+                        <h3>Every time says when someone was last seen</h3>
+                        <p>Labels are always visible, and people close together share one pin.</p>
+                    </div>
+                    <figure class="cz-figure">
+                        <button class="cz-zoom" type="button" aria-label="Enlarge: the employee list and map">
+                            <img src="assets/maps-list.jpg" alt="The employee list with 'Last seen' times beside each name, and pins with always-visible labels on the map. Five people share one grouped pin." width="2400" height="1500" loading="lazy" decoding="async">
+                        </button>
+                    </figure>
+                </div>
+
+                <div class="cz-decision">
+                    <div>
+                        <span class="cz-step-num">02</span>
+                        <h3>A person's day in times and durations</h3>
+                        <p>Location points can't prove someone arrived or left, so each stay shows a time range and a duration. The time between stays is "Unknown".</p>
+                    </div>
+                    <figure class="cz-gif">
+                        <div class="cz-browser">
+                            <div class="cz-browser-bar" aria-hidden="true"><div class="cz-dots"><i></i><i></i><i></i></div><div class="cz-url">Maps · Tariq Hendricks</div></div>
+                            <img src="assets/maps-anim-day.webp" data-gif="assets/maps-anim-day.webp" data-still="assets/maps-anim-day-still.jpg" alt="Animation: clicking Tariq opens his day and the map zooms to street level. Each stay shows a time range, a duration and the job updates saved there, and clicking a signature shows where it was saved." width="1440" height="900" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="cz-demo-foot">
+                            <span>Opening a person's day.</span>
+                            <button class="cz-gif-toggle" type="button" data-paused="false">Pause animation</button>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="cz-decision">
+                    <div>
+                        <span class="cz-step-num">03</span>
+                        <h3>Clear when a phone goes quiet</h3>
+                        <p>After 15 minutes without a report, the pin turns grey and the stay reads "Zanele may still be there."</p>
+                    </div>
+                    <figure class="cz-figure">
+                        <button class="cz-zoom" type="button" aria-label="Enlarge: a phone that has gone quiet">
+                            <img src="assets/maps-quiet.jpg" alt="Zanele's day: '08:35 – 11:48 (last seen), at least 3 hr 13 min', an amber note reading 'No location since 11:48. Zanele may still be there.', and a dashed circle showing an approximate location around her grey pin." width="2400" height="1500" loading="lazy" decoding="async">
+                        </button>
+                    </figure>
+                </div>
+
+                <div class="cz-decision">
+                    <div>
+                        <span class="cz-step-num">04</span>
+                        <h3>Choose who's on the map</h3>
+                        <p>An eye on each row shows or hides that person, and the choice is remembered.</p>
+                    </div>
+                    <figure class="cz-gif">
+                        <div class="cz-browser">
+                            <div class="cz-browser-bar" aria-hidden="true"><div class="cz-dots"><i></i><i></i><i></i></div><div class="cz-url">Maps · Employees</div></div>
+                            <img src="assets/maps-anim-show-hide.webp" data-gif="assets/maps-anim-show-hide.webp" data-still="assets/maps-anim-show-hide-still.jpg" alt="Animation: Hide all clears the map, three people are shown one at a time with their eye buttons, then Show all brings everyone back." width="1440" height="900" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="cz-demo-foot">
+                            <span>Hide all, show three people, then Show all.</span>
+                            <button class="cz-gif-toggle" type="button" data-paused="false">Pause animation</button>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="cz-decision">
+                    <div>
+                        <span class="cz-step-num">05</span>
+                        <h3>Look back up to seven days</h3>
+                        <p>Disputes often come days later. Past periods draw straight lines between reported points, never snapped to roads.</p>
+                    </div>
+                    <figure class="cz-gif">
+                        <div class="cz-browser">
+                            <div class="cz-browser-bar" aria-hidden="true"><div class="cz-dots"><i></i><i></i><i></i></div><div class="cz-url">Maps · Last 7 days</div></div>
+                            <img src="assets/maps-anim-look-back.webp" data-gif="assets/maps-anim-look-back.webp" data-still="assets/maps-anim-look-back-still.jpg" alt="Animation: the date menu opens, Last 7 days draws each person's path as straight lines between reported points, then the view returns to Today." width="1440" height="900" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="cz-demo-foot">
+                            <span>Last 7 days draws the team's paths.</span>
+                            <button class="cz-gif-toggle" type="button" data-paused="false">Pause animation</button>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="cz-decision">
+                    <div>
+                        <span class="cz-step-num">06</span>
+                        <h3>Answers where the questions come up</h3>
+                        <p>A welcome dialog introduces the preview, and "How Maps works" sits one click from the title.</p>
+                    </div>
+                    <div class="cz-pair">
+                        <figure>
+                            <button class="cz-zoom" type="button" aria-label="Enlarge: the Introducing Maps welcome dialog">
+                                <img src="assets/maps-welcome.jpg" alt="The 'Introducing Maps' dialog over a blurred map, with a Start exploring button." width="2400" height="1500" loading="lazy" decoding="async">
+                            </button>
+                        </figure>
+                        <figure>
+                            <button class="cz-zoom" type="button" aria-label="Enlarge: the How Maps works dialog">
+                                <img src="assets/maps-how-it-works.jpg" alt="The 'How Maps works' dialog, starting with 'Is this live tracking? No. A location saves when someone uses the ServCraft app.'" width="2400" height="1500" loading="lazy" decoding="async">
+                            </button>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <div class="cz-bento">
+            <picture style="display:contents"><source type="image/webp" sizes="100vw" srcset="assets/maps-bento-1440.webp 1440w, assets/maps-bento-2160.webp 2160w, assets/maps-bento-2880.webp 2880w, assets/maps-bento-4320.webp 4320w"><img src="assets/maps-bento.jpg" alt="Pieces of the Maps interface: the 'Introducing Maps' welcome dialog, a technician's pin and a grouped pin of five people, the date menu with Today, Yesterday, Last 7 days and a custom range, Tariq's route to his 13:08 pin beside its card, 'Near Rivonia Road, Atholl Gardens', and Zanele's grey pin inside a dashed circle of approximate location." width="2880" height="1520" loading="lazy" decoding="async"></picture>
+        </div>
+
+        <div class="cz-wrap">
+            <!-- ── Launch ── -->
+            <!-- TODO Tyra: add adoption or usage numbers if you have them -->
+            <section class="cz-section" id="launch">
+                <div class="cz-section-head">
+                    <h2>What happens next</h2>
+                    <p>Maps went live on 26 November 2026 as a free preview for admins. It's too early for usage numbers, so for now the preview's job is to show what admins actually do with the map.</p>
+                    <p>The welcome dialog asks for feedback from the first screen. I'm watching whether admins reach for the past week to settle disputes or mostly check today, whether the quiet-phone state makes sense without explanation, and what they ask for next. Those answers decide what Maps becomes after the preview.</p>
+                </div>
+                <a href="work.html" class="cz-back">← Back to all work</a>
+            </section>
+        </div>
+    </main>
+
+    <nav class="cs-footer-nav" aria-label="More case studies">
+        <div class="container">
+            <div class="footer-nav-wrapper">
+                <a href="work.html" class="footer-nav-prev">← All work</a>
+                <a href="servcraft-preview.html" class="footer-nav-next">Next →</a>
+            </div>
+        </div>
+    </nav>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-full-inner">
+                <div class="footer-full-top">
+                    <img src="assets/favicon1.webp" alt="" class="footer-logo" loading="lazy" decoding="async" width="385" height="356">
+                    <div class="footer-full-right">
+                        <h2 class="footer-heading">Let's work together</h2>
+                        <div class="footer-contact-row">
+                            <a href="mailto:tyraoyuohans@gmail.com" class="footer-contact-link">tyraoyuohans@gmail.com</a>
+                            <a href="https://www.linkedin.com/in/tyra-hans/" target="_blank" class="footer-contact-link">LinkedIn</a>
+                            <a href="https://calendar.app.google/DVhsJNu9rRGqx4m16" target="_blank" class="footer-book-btn" onclick="track('book_call_click')">Book a call</a>
+                        </div>
+                    </div>
+                </div>
+                <p class="footer-copy">Tyra Hans 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Slow connections and reduced motion get still images instead of animations
+        (function () {
+            var still = document.documentElement.classList.contains('lite') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!still) return;
+            document.querySelectorAll('.cz-gif img[data-still]').forEach(function (i) { i.src = i.dataset.still; });
+            document.querySelectorAll('.cz-gif-toggle').forEach(function (b) { b.textContent = 'Play animation'; b.dataset.paused = 'true'; });
+        })();
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Animations are moving content, so each one gets a pause control
+            document.querySelectorAll('.cz-gif').forEach(fig => {
+                const img = fig.querySelector('img');
+                const btn = fig.querySelector('.cz-gif-toggle');
+                btn.addEventListener('click', () => {
+                    const paused = btn.dataset.paused !== 'true';
+                    img.src = paused ? img.dataset.still : img.dataset.gif;
+                    btn.textContent = paused ? 'Play animation' : 'Pause animation';
+                    btn.dataset.paused = paused;
+                });
+            });
+
+            // Accessible image viewer: focus moves into the dialog and back to the image on close
+            let lastTrigger = null;
+            function closeViewer(viewer) {
+                viewer.remove();
+                document.body.style.overflow = '';
+                if (lastTrigger) lastTrigger.focus();
+            }
+            document.querySelectorAll('.cz-zoom').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const src = btn.querySelector('img');
+                    lastTrigger = btn;
+                    const viewer = document.createElement('div');
+                    viewer.className = 'cz-viewer';
+                    viewer.setAttribute('role', 'dialog');
+                    viewer.setAttribute('aria-modal', 'true');
+                    viewer.setAttribute('aria-label', btn.getAttribute('aria-label').replace('Enlarge: ', ''));
+                    const img = document.createElement('img');
+                    img.src = src.src;
+                    img.alt = src.alt;
+                    const close = document.createElement('button');
+                    close.type = 'button';
+                    close.className = 'cz-viewer-close';
+                    close.setAttribute('aria-label', 'Close');
+                    close.innerHTML = '&times;';
+                    close.addEventListener('click', () => closeViewer(viewer));
+                    viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(viewer); });
+                    viewer.addEventListener('keydown', e => {
+                        if (e.key === 'Escape') closeViewer(viewer);
+                        if (e.key === 'Tab') { e.preventDefault(); close.focus(); }
+                    });
+                    viewer.append(img, close);
+                    document.body.appendChild(viewer);
+                    document.body.style.overflow = 'hidden';
+                    close.focus();
+                });
+            });
+
+            // Mobile menu
+            const hamburger = document.getElementById('hamburger');
+            const nav = document.getElementById('nav');
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                const open = nav.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', open);
+                document.body.style.overflow = open ? 'hidden' : 'auto';
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    nav.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            // Entrance animations, skipped for reduced motion and lite mode; the hero text never waits on them
+            if (reduceMotion) return;
+            gsap.registerPlugin(ScrollTrigger);
+            // the hero starts in view, so it pushes in gently as the page scrolls away from it (same as the mobile app case study, kept in lite mode)
+            gsap.fromTo('.cz-hero-image img', { scale: 1, yPercent: 0 }, { scale: 1.12, yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.cz-hero-image', start: 'top top', end: 'bottom top', scrub: true } });
+            // the problem band warms as the disputed job cards come up, and the quotes drift up at their own pace
+            const band = document.getElementById('problem');
+            ScrollTrigger.create({ trigger: '#problem .cz-quotes img:last-child', start: 'top 70%', onEnter: () => band.classList.add('is-warm'), onLeaveBack: () => band.classList.remove('is-warm') });
+            document.querySelectorAll('#problem .cz-quotes img').forEach((img, i) => {
+                gsap.fromTo(img, { y: 60 + i * 40 }, { y: 0, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'center center', scrub: true } });
+            });
+            if (document.documentElement.classList.contains('lite')) return;
+            gsap.from('.cz-hero-caption .cz-wrap, .cz-header, .cz-meta-strip', { y: 20, opacity: 0, duration: .8, ease: 'power2.out', stagger: .1 });
+            document.querySelectorAll('.cz-breather:not(.cz-hero-image) img').forEach(img => {
+                gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'center center', scrub: true } });
+            });
+            gsap.utils.toArray('.cz-section-head, .cz-decision').forEach(el => {
+                gsap.from(el, { scrollTrigger: { trigger: el, start: 'top 88%' }, y: 30, opacity: 0, duration: .8, ease: 'power2.out' });
+            });
+        });
+    </script>
+</body>
+</html>

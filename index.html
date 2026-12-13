@@ -42,6 +42,51 @@
     <!-- GSAP for Smooth Animations -->
     <script defer src="vendor/gsap.min.js"></script>
     <script defer src="vendor/ScrollTrigger.min.js"></script>
+    <link rel="canonical" href="https://tyra-hans.github.io/Portfolio-update/">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://tyra-hans.github.io/Portfolio-update/#tyra",
+      "name": "Tyra Hans",
+      "jobTitle": "Product Designer",
+      "url": "https://tyra-hans.github.io/Portfolio-update/",
+      "image": "https://tyra-hans.github.io/Portfolio-update/assets/hero-portrait.png",
+      "email": "mailto:tyraoyuohans@gmail.com",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "ServCraft"
+      },
+      "description": "Product designer with 6 years of experience in fintech, B2B SaaS and AI-augmented design. Designs ServCraft's field service web and mobile apps, used by over 5,000 people daily; previously designed trade finance products at Credify and fintech products at Onafriq.",
+      "knowsAbout": [
+        "Product design",
+        "UX design",
+        "Design systems",
+        "Accessibility",
+        "Field service software",
+        "Fintech",
+        "HTML prototyping"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/tyra-hans/",
+        "https://tyrahans.medium.com",
+        "https://github.com/Tyra-hans"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tyra-hans.github.io/Portfolio-update/#site",
+      "url": "https://tyra-hans.github.io/Portfolio-update/",
+      "name": "Tyra Hans, Product Designer",
+      "author": {
+        "@id": "https://tyra-hans.github.io/Portfolio-update/#tyra"
+      }
+    }
+  ]
+}
+    </script>
 </head>
 <body>
     <!-- Header Navigation -->
@@ -104,14 +149,14 @@
                 <div class="mk-touch" data-r="touch"></div>
             </div></div></div>
                                 </a>
+                                <a class="hero-reel-slide" href="maps.html" data-name="ServCraft Maps" onclick="track('case_study_click')">
+                                    <img data-src="assets/maps-mockup-laptop-1920.webp" alt="ServCraft Maps open on a laptop: the employee list with 'Last seen' times beside a map of technicians' pins" width="2560" height="1440" decoding="async" style="object-position: 50% 35%">
+                                </a>
                                 <a class="hero-reel-slide" href="servcraft-preview.html" data-name="ServCraft mobile app" onclick="track('case_study_click')">
                                     <img src="assets/servcraft-preview-mockup-jobs-1280.webp" srcset="assets/servcraft-preview-mockup-jobs-1280.webp 1280w, assets/servcraft-preview-mockup-jobs.webp 2560w" sizes="(max-width: 768px) 100vw, 1200px" alt="The redesigned ServCraft jobs list on a phone held in one hand" width="2560" height="1440" loading="lazy" decoding="async" style="object-position: 50% 28%">
                                 </a>
                                 <a class="hero-reel-slide" href="customer-zone.html" data-name="ServCraft Customer Zone" onclick="track('case_study_click')">
                                     <img data-src="assets/customer-zone-mockup-laptop-1920.webp" alt="The redesigned Customer Zone on a laptop in a workshop" width="2560" height="1707" decoding="async" style="object-position: 50% 22%">
-                                </a>
-                                <a class="hero-reel-slide" href="messages-update-video.html" data-name="ServCraft Messaging" onclick="track('case_study_click')">
-                                    <img data-src="assets/Updated messaging.webp" alt="The redesigned ServCraft message composer on desktop" width="2170" height="1494" decoding="async" style="object-position: 50% 0">
                                 </a>
                                 <a class="hero-reel-slide is-credify" href="credify.html" data-name="Credify" onclick="track('case_study_click')">
                                     <img data-src="assets/credify-mockup-hero.webp" alt="Five screens of the Credify trade finance mobile app" width="1920" height="1031" decoding="async">
@@ -179,12 +224,26 @@
             </div>
 
             <div class="work-grid">
+                <!-- ServCraft Maps -->
+                <div class="work-card">
+                    <div class="work-card-image-wrapper">
+                        <a href="maps.html" class="work-card-link-overlay" onclick="track('case_study_click')"></a>
+                        <img src="assets/maps-thumb-laptop.webp" alt="ServCraft Maps open on a laptop on a wooden desk: the employee list beside a map of technicians' pins" class="work-card-image" loading="lazy" decoding="async" width="1400" height="933">
+                        <span class="work-item-badge">New</span>
+                    </div>
+                    <div class="work-card-content">
+                        <p class="work-card-title">A Technician Map Admins Can Trust, Even When the Data Has Gaps</p>
+                        <div class="work-card-footer">
+                            <a href="maps.html" class="work-card-cta" onclick="track('case_study_click')">Go to case study <span class="arrow-cta">→</span></a>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- ServCraft Preview Project -->
                 <div class="work-card">
                     <div class="work-card-image-wrapper">
                         <a href="servcraft-preview.html" class="work-card-link-overlay" onclick="track('case_study_click')"></a>
                         <img src="assets/servcraft-preview-thumb-gloved.webp" alt="ServCraft Preview quotes list on a phone held in a gloved hand outdoors" class="work-card-image" loading="lazy" decoding="async" width="1600" height="1088">
-                        <span class="work-item-badge">New</span>
                     </div>
                     <div class="work-card-content">
                         <p class="work-card-title">Rebuilding the App Field Teams Carry With Them</p>
@@ -199,7 +258,6 @@
                     <div class="work-card-image-wrapper">
                         <a href="customer-zone.html" class="work-card-link-overlay" onclick="track('case_study_click')"></a>
                         <img src="assets/customer-zone-thumb-1000.webp" alt="The redesigned Customer Zone home screen on a laptop in a workshop" class="work-card-image" style="object-position: 55% 25%" loading="lazy" decoding="async" width="1400" height="933">
-                        <span class="work-item-badge">New</span>
                     </div>
                     <div class="work-card-content">
                         <p class="work-card-title">From a Confusing List of Jobs to a Connected Customer Experience</p>
@@ -209,25 +267,11 @@
                     </div>
                 </div>
 
-                <!-- ServCraft Messaging Project -->
-                <div class="work-card">
-                    <div class="work-card-image-wrapper">
-                        <a href="messages-update-video.html" class="work-card-link-overlay" onclick="track('case_study_click')"></a>
-                        <img src="assets/Updated messaging.webp" alt="ServCraft Messaging Redesign" class="work-card-image" loading="lazy" decoding="async" width="2170" height="1494">
-                    </div>
-                    <div class="work-card-content">
-                        <p class="work-card-title">Messages, Redesigned for Speed and Ease</p>
-                        <div class="work-card-footer">
-                            <a href="messages-update-video.html" class="work-card-cta" onclick="track('case_study_click')">Go to case study <span class="arrow-cta">→</span></a>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Credify Project -->
                 <div class="work-card">
                     <div class="work-card-image-wrapper">
                         <a href="credify.html" class="work-card-link-overlay" onclick="track('case_study_click')"></a>
-                        <img src="assets/credify-thumbnail-1200.webp" alt="Credify Project" class="work-card-image" loading="lazy" decoding="async" width="2292" height="1580">
+                        <img src="assets/credify-thumb-clean.webp" alt="Credify Project" class="work-card-image" loading="lazy" decoding="async" width="1600" height="1102">
                     </div>
                     <div class="work-card-content">
                         <p class="work-card-title">Digitizing trade for Ugandan importers</p>
@@ -608,9 +652,9 @@
             /* the cursors: [name, start x%, start y%, end x%, end y%], first one is kept on phones */
             const SCENES = [
                 [['ds', 22, 28, 30, 50], ['dev', 64, 42, 62, 64]],
+                [['ai', 40, 28, 50, 46], ['senior', 72, 36, 70, 58]],
                 [['ds', 52, 40, 47, 60], ['senior', 66, 42, 63, 62]],
                 [['ai', 40, 30, 50, 50], ['remote', 76, 46, 70, 66]],
-                [['ds', 30, 34, 42, 62], ['dev', 74, 44, 66, 70]],
                 [['senior', 36, 26, 32, 56], ['remote', 78, 44, 76, 66]]
             ];
             const cursors = {}; reel.querySelectorAll('.hero-cursor').forEach(c => { cursors[c.dataset.c] = c; });
