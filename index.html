@@ -149,14 +149,14 @@
                 <div class="mk-touch" data-r="touch"></div>
             </div></div></div>
                                 </a>
+                                <a class="hero-reel-slide" href="servcraft-mcp.html" data-name="ServCraft AI Connections" onclick="track('case_study_click')">
+                                    <img data-src="assets/mcp-mockup-tablet-1920.webp" alt="Hands holding a tablet and stylus at a wooden table. On the screen, ServCraft asks whether to connect Claude, lists what it will be able to do, and offers Not now or Approve" width="2560" height="1440" decoding="async" style="object-position: 50% 10%">
+                                </a>
                                 <a class="hero-reel-slide" href="maps.html" data-name="ServCraft Maps" onclick="track('case_study_click')">
                                     <img data-src="assets/maps-mockup-laptop-1920.webp" alt="ServCraft Maps open on a laptop: the employee list with 'Last seen' times beside a map of technicians' pins" width="2560" height="1440" decoding="async" style="object-position: 50% 35%">
                                 </a>
                                 <a class="hero-reel-slide" href="servcraft-preview.html" data-name="ServCraft mobile app" onclick="track('case_study_click')">
                                     <img src="assets/servcraft-preview-mockup-jobs-1280.webp" srcset="assets/servcraft-preview-mockup-jobs-1280.webp 1280w, assets/servcraft-preview-mockup-jobs.webp 2560w" sizes="(max-width: 768px) 100vw, 1200px" alt="The redesigned ServCraft jobs list on a phone held in one hand" width="2560" height="1440" loading="lazy" decoding="async" style="object-position: 50% 28%">
-                                </a>
-                                <a class="hero-reel-slide" href="customer-zone.html" data-name="ServCraft Customer Zone" onclick="track('case_study_click')">
-                                    <img data-src="assets/customer-zone-mockup-laptop-1920.webp" alt="The redesigned Customer Zone on a laptop in a workshop" width="2560" height="1707" decoding="async" style="object-position: 50% 22%">
                                 </a>
                                 <a class="hero-reel-slide is-credify" href="credify.html" data-name="Credify" onclick="track('case_study_click')">
                                     <img data-src="assets/credify-mockup-hero.webp" alt="Five screens of the Credify trade finance mobile app" width="1920" height="1031" decoding="async">
@@ -224,6 +224,21 @@
             </div>
 
             <div class="work-grid">
+                <!-- ServCraft AI Connections (MCP): leads the grid -->
+                <div class="work-card">
+                    <div class="work-card-image-wrapper">
+                        <a href="servcraft-mcp.html" class="work-card-link-overlay" aria-label="ServCraft AI Connections (MCP)" onclick="track('case_study_click')"></a>
+                        <img src="assets/mcp-thumb-tablet.webp" alt="Hands holding a tablet and stylus at a wooden table. On the screen, ServCraft asks whether to connect Claude, lists what it will be able to do, and offers Not now or Approve" class="work-card-image" loading="lazy" decoding="async" width="1400" height="951">
+                        <span class="work-item-badge">New</span>
+                    </div>
+                    <div class="work-card-content">
+                        <p class="work-card-title">MCP: Connecting AI Assistants to ServCraft</p>
+                        <div class="work-card-footer">
+                            <a href="servcraft-mcp.html" class="work-card-cta" onclick="track('case_study_click')">Go to case study <span class="arrow-cta">→</span></a>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- ServCraft Maps -->
                 <div class="work-card">
                     <div class="work-card-image-wrapper">
@@ -249,20 +264,6 @@
                         <p class="work-card-title">Rebuilding the App Field Teams Carry With Them</p>
                         <div class="work-card-footer">
                             <a href="servcraft-preview.html" class="work-card-cta" onclick="track('case_study_click')">Go to case study <span class="arrow-cta">→</span></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ServCraft Customer Zone -->
-                <div class="work-card">
-                    <div class="work-card-image-wrapper">
-                        <a href="customer-zone.html" class="work-card-link-overlay" onclick="track('case_study_click')"></a>
-                        <img src="assets/customer-zone-thumb-1000.webp" alt="The redesigned Customer Zone home screen on a laptop in a workshop" class="work-card-image" style="object-position: 55% 25%" loading="lazy" decoding="async" width="1400" height="933">
-                    </div>
-                    <div class="work-card-content">
-                        <p class="work-card-title">From a Confusing List of Jobs to a Connected Customer Experience</p>
-                        <div class="work-card-footer">
-                            <a href="customer-zone.html" class="work-card-cta" onclick="track('case_study_click')">Go to case study <span class="arrow-cta">→</span></a>
                         </div>
                     </div>
                 </div>
@@ -652,9 +653,9 @@
             /* the cursors: [name, start x%, start y%, end x%, end y%], first one is kept on phones */
             const SCENES = [
                 [['ds', 22, 28, 30, 50], ['dev', 64, 42, 62, 64]],
+                [['ai', 58, 30, 64, 48], ['dev', 80, 40, 76, 62]],
                 [['ai', 40, 28, 50, 46], ['senior', 72, 36, 70, 58]],
                 [['ds', 52, 40, 47, 60], ['senior', 66, 42, 63, 62]],
-                [['ai', 40, 30, 50, 50], ['remote', 76, 46, 70, 66]],
                 [['senior', 36, 26, 32, 56], ['remote', 78, 44, 76, 66]]
             ];
             const cursors = {}; reel.querySelectorAll('.hero-cursor').forEach(c => { cursors[c.dataset.c] = c; });

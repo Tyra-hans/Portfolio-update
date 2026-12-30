@@ -6,6 +6,7 @@ Contact: tyraoyuohans@gmail.com · LinkedIn: https://www.linkedin.com/in/tyra-ha
 
 ## Case studies
 
+- [ServCraft AI Connections (MCP)](https://tyra-hans.github.io/Portfolio-update/servcraft-mcp): in development. Connecting AI assistants such as Claude and ChatGPT to ServCraft, with people approving access and staying in control.
 - [ServCraft Maps](https://tyra-hans.github.io/Portfolio-update/maps): a technician map for ServCraft's web app that admins can trust when location data has gaps, shipped as a preview in two weeks.
 - [ServCraft mobile app redesign](https://tyra-hans.github.io/Portfolio-update/servcraft-preview): rebuilding the app field teams carry with them, with more work on screen and less work to find it.
 - [ServCraft Customer Zone](https://tyra-hans.github.io/Portfolio-update/customer-zone): turning a disconnected customer portal into a connected experience, prototyped in HTML.
